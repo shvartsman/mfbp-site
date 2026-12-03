@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="no-referrer">
+<title>Coaching on MFBP</title>
+<meta name="description" content="Share your training with your coach, your way. You choose what they see, and you can pause or stop whenever you like.">
+<meta property="og:site_name" content="MFBP">
+<meta property="og:title" content="Coaching on MFBP">
+<meta property="og:description" content="Share your training with your coach. You choose what they see.">
+<meta property="og:image" content="https://mfbp.io/img/grove-invite.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!--
+  Coaching on MFBP, and the landing page for coaching invites. The link is
+  https://mfbp.io/coach/#u=<one-time iCloud share link>&n=<coach's name> (CoachingInviteLink in the
+  app). The fragment never reaches the server; nothing is uploaded, stored or tracked, and the page
+  loads no outside resources. If the link format changes, update CoachingInviteLink too.
+
+  LIVE below: false until MFBP 4.1 is on the App Store. While false, the page says coaching is
+  coming; an invite link still offers "Open the invite" (for TestFlight testers) but tells everyone
+  else to update once 4.1 is out. At release set LIVE to true and add /coach/ to
+  /.well-known/apple-app-site-association so MFBP opens invites itself.
+-->
+<style>
+  :root {
+    --bg: #0A1120;
+    --surface: rgba(255, 255, 255, 0.06);
+    --border: rgba(255, 255, 255, 0.10);
+    --text: #FFFFFF;
+    --text-dim: #93A0BA;
+    --gold: #D99A3C;
+    --gold-ink: #1B1203;
+    --grove: #7FD3A0;
+    --lime: #E6FF4D;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle 620px at 50% -120px, #223559, var(--bg));
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.6;
+  }
+  .wrap {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 56px 24px 96px;
+  }
+  .eyebrow {
+    color: var(--gold);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin: 0 0 14px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 28px 24px;
+    margin: 0 0 28px;
+  }
+  h1 {
+    margin: 0 0 10px;
+    font-size: 1.9rem;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+  p { color: #D7DAE3; margin: 0 0 14px; }
+  .card p:last-child { margin: 0; }
+  .actions { display: flex; flex-direction: column; gap: 10px; margin: 8px 0 20px; }
+  .button {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: 12px;
+    padding: 14px 18px;
+  }
+  .button.primary { background: var(--gold); color: var(--gold-ink); }
+  .button.secondary { border: 1px solid var(--border); color: var(--text); background: var(--surface); }
+  .button:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+  .fine { color: var(--text-dim); font-size: 0.85rem; }
+  a { color: var(--gold); }
+  footer {
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    color: var(--text-dim);
+    font-size: 0.85rem;
+  }
+  h2 { font-size: 1rem; margin: 22px 0 8px; color: var(--text); }
+  ul.sees { list-style: none; padding: 0; margin: 0 0 6px; }
+  ul.sees li { color: #D7DAE3; padding-left: 26px; position: relative; margin: 0 0 6px; }
+  ul.sees li::before { position: absolute; left: 0; font-weight: 700; }
+  ul.sees.live li::before { content: "✓"; color: var(--lime); }
+  ul.sees.sent li::before { content: "→"; color: var(--grove); }
+  ul.sees.never li::before { content: "–"; color: var(--text-dim); }
+  .badge { display: inline-block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+           color: var(--gold-ink); background: var(--gold); border-radius: 999px; padding: 3px 10px; margin: 0 0 14px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="eyebrow">Coaching on MFBP</p>
+  <div class="card">
+    <span class="badge" id="soon">Coming in MFBP 4.1</span>
+    <h1 id="title">Share your training with your coach</h1>
+    <p id="lead">Your coach sends you a link. You choose what they see, and you can pause or stop whenever you like. No accounts, no new app: it all goes through iCloud, between the two of you.</p>
+
+    <h2>Your coach sees, as it happens</h2>
+    <ul class="sees live">
+      <li>The days you train and recover</li>
+      <li>Your workouts' names, times and sets, if you choose</li>
+    </ul>
+    <h2>Only if you send it</h2>
+    <ul class="sees sent">
+      <li>A weekly summary of Fuel and Mind, picked by you each time</li>
+    </ul>
+    <h2>Never shared</h2>
+    <ul class="sees never">
+      <li>Apple Health details, heart rate and what other apps recorded</li>
+      <li>Meals, check-ins and thoughts</li>
+    </ul>
+  </div>
+
+  <div class="actions">
+    <a class="button primary" id="open" href="#" hidden>Open the invite in MFBP</a>
+    <a class="button secondary" id="store" href="https://apps.apple.com/app/id6806676902">Get MFBP on the App Store</a>
+  </div>
+
+  <p class="fine" id="how">Coaches: invite up to 3 people free. Coaching in MFBP is for people 18 and older.</p>
+  <p class="fine">MFBP doesn't check who coaches are. Only join if you know who sent the invite. <a href="/wellness/privacy/">Privacy policy</a> · <a href="/wellness/">About MFBP</a></p>
+
+  <footer>MFBP — Move Fast, Be Patient</footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  // False until MFBP 4.1 (coaching) is on the App Store. See the note at the top.
+  var LIVE = false;
+
+  if (LIVE) document.getElementById("soon").hidden = true;
+
+  // Mirrors CoachingInviteLink in the app.
+  var params = new URLSearchParams((window.location.hash || "").slice(1));
+  var invite = params.get("u") || "";
+  var url;
+  try { url = new URL(invite); } catch (e) { return; }
+  if (url.protocol !== "https:" || url.hostname !== "www.icloud.com" || url.pathname.indexOf("/share/") !== 0 || invite.length > 512) return;
+  var name = (params.get("n") || "").replace(/\s+/g, " ").trim().slice(0, 60);
+
+  document.getElementById("title").textContent = (name || "Your coach") + " invited you to coaching";
+  document.title = (name || "Your coach") + " invited you to coaching on MFBP";
+  document.getElementById("lead").textContent = LIVE
+    ? "Share your training with " + (name || "your coach") + " in MFBP. You choose what they see, and you can pause or stop whenever you like. The invite works once, for you, for 7 days."
+    : "Coaching arrives in MFBP 4.1. Once it's out, update MFBP and tap this link again. The invite works once, for you, for 7 days.";
+
+  var isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var how = document.getElementById("how");
+  if (!isIOS) {
+    how.textContent = "Open this link on your iPhone to join.";
+    return;
+  }
+  var open = document.getElementById("open");
+  open.href = url.href;
+  open.hidden = false;
+  if (LIVE) {
+    how.textContent = "Have MFBP 4.1 or later? Tap Open the invite. New to MFBP? Get it first, then tap the invite link again.";
+  } else {
+    open.textContent = "Testing MFBP 4.1? Open the invite";
+    open.className = "button secondary";
+    how.textContent = "Coaching needs MFBP 4.1, coming soon. Testers with 4.1 can open the invite now.";
+  }
+})();
+</script>
+</body>
+</html>
