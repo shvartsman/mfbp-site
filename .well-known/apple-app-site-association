@@ -2,9 +2,19 @@
   "applinks": {
     "details": [
       {
-        "appIDs": ["96FSCJ84H4.com.mfbp.ExerciseApp"],
+        "appIDs": [
+          "96FSCJ84H4.com.mfbp.ExerciseApp"
+        ],
         "components": [
-          { "/": "/grove/", "comment": "Grove invites: MFBP 3.5.2 and later open these itself." }
+          {
+            "/": "/grove/",
+            "comment": "Grove invites: MFBP 3.5.2 and later open these itself."
+          },
+          {
+            "/": "/coach/",
+            "#": "u=*",
+            "comment": "Coaching invites: MFBP 4.1 and later open these itself. Only links carrying an invite; the bare page stays in Safari."
+          }
         ]
       }
     ]
