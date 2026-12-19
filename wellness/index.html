@@ -3,395 +3,80 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MFBP — Move Fast, Be Patient</title>
-<meta name="description" content="Wellbeing for human beings. MFBP looks after the whole of you: how you train, fuel and feel, in one calm iPhone and Apple Watch app where walk days, rest days and how you feel all count. No fad diets, no crash workouts.">
+<title>MFBP: wellbeing for human beings</title>
+<meta name="description" content="Training, food and how you feel, in one calm iPhone and Apple Watch app where walks, rest days and quiet days all count. No fad diets, no crash workouts.">
+<link rel="canonical" href="https://mfbp.io/wellness/">
 <meta name="apple-itunes-app" content="app-id=6806676902">
-<meta property="og:title" content="MFBP — Move Fast, Be Patient">
-<meta property="og:description" content="Wellbeing for human beings. Train, Fuel and Mind in one calm routine.">
+<meta property="og:title" content="MFBP: wellbeing for human beings">
+<meta property="og:description" content="Training, food and how you feel, in one calm iPhone and Apple Watch app where walks, rest days and quiet days all count. No fad diets, no crash workouts.">
+<meta property="og:url" content="https://mfbp.io/wellness/">
 <meta property="og:image" content="https://mfbp.io/img/wellbeing.jpg">
 <link rel="icon" href="/img/icon.png">
 <link rel="apple-touch-icon" href="/img/icon.png">
-<style>
-  :root {
-    --bg: #0B1220;
-    --surface: #131B2E;
-    --border: #26324D;
-    --text: #EDEFF4;
-    --text-dim: #9AA5B8;
-    --gold: #D4A94F;
-    --gold-bright: #F0B85C;
-    --lime: #C4E15A;
-    --fuel: #4FD1A5;
-    --mind: #F2A6C8;
-  }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0;
-    background: radial-gradient(ellipse at 50% 0%, #1B2A47 0%, var(--bg) 60%) no-repeat, var(--bg);
-    color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    line-height: 1.6;
-  }
-  a { color: var(--gold); }
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
-
-  header.hero { text-align: center; padding: 72px 0 40px; }
-  .hero img.icon { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 12px 40px rgba(240,184,92,.25); }
-  .eyebrow {
-    display: inline-block; margin: 28px 0 14px; padding: 6px 16px; border-radius: 999px;
-    background: var(--lime); color: #1A2008; font-weight: 700; font-size: .8rem; letter-spacing: .06em; text-transform: uppercase;
-  }
-  h1 {
-    margin: 0; font-size: clamp(2.6rem, 9vw, 4.6rem); line-height: 1.02; font-weight: 900;
-    letter-spacing: -0.01em; text-transform: uppercase;
-  }
-  h1 span { display: block; color: var(--gold-bright); }
-  .lede { max-width: 38em; margin: 22px auto 0; color: #D7DAE3; font-size: 1.12rem; }
-  .cta {
-    display: inline-block; margin-top: 30px; padding: 14px 28px; border-radius: 14px;
-    background: var(--gold); color: #1A1406; font-weight: 700; text-decoration: none; font-size: 1.05rem;
-  }
-  .cta:hover { background: var(--gold-bright); }
-  .fine { color: var(--text-dim); font-size: .9rem; margin-top: 12px; }
-
-  .shots {
-    display: flex; gap: 16px; overflow-x: auto; padding: 24px 4px 32px; scroll-snap-type: x mandatory;
-    justify-content: safe center;
-  }
-  .shots img {
-    flex: 0 0 auto; width: 200px; height: auto; border-radius: 18px; scroll-snap-align: center;
-    box-shadow: 0 10px 30px rgba(0,0,0,.45); border: 1px solid var(--border);
-  }
-
-  section { padding: 40px 0; }
-  h2 { font-size: 1.6rem; margin: 0 0 10px; text-align: center; }
-  .sub { text-align: center; color: var(--text-dim); max-width: 36em; margin: 0 auto 32px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
-  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px; }
-  .card h3 { margin: 0 0 6px; color: var(--gold); font-size: 1.05rem; }
-  .card p { margin: 0; color: #D7DAE3; font-size: .98rem; }
-
-  .pillars .card { border-top: 4px solid var(--gold-bright); }
-  .pillars .card.fuel { border-top-color: var(--fuel); }
-  .pillars .card.fuel h3 { color: var(--fuel); }
-  .pillars .card.mind { border-top-color: var(--mind); }
-  .pillars .card.mind h3 { color: var(--mind); }
-  .pillars .card h3 { font-size: 1.25rem; text-transform: uppercase; letter-spacing: .04em; }
-  .pillars .card ul { margin: 10px 0 0; padding-left: 1.1em; color: #D7DAE3; font-size: .96rem; }
-  .pillars .card li { margin: 4px 0; }
-
-  .mind-section h2 .tag {
-    display: inline-block; vertical-align: middle; margin-left: 8px; padding: 3px 10px; border-radius: 999px;
-    background: var(--mind); color: #2A1220; font-size: .72rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
-  }
-  .mind-section .card h3 { color: var(--mind); }
-  .note {
-    max-width: 44em; margin: 24px auto 0; padding: 14px 18px; border-radius: 12px;
-    border: 1px solid var(--border); color: var(--text-dim); font-size: .92rem; text-align: center;
-  }
-
-  .nots { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 8px; }
-  .nots span {
-    border: 1px solid var(--border); border-radius: 999px; padding: 8px 16px; color: var(--text-dim); font-size: .95rem;
-  }
-  .nots span b { color: var(--text); font-weight: 600; }
-
-  .closing { text-align: center; padding: 48px 0 24px; }
-  .closing p { font-size: 1.3rem; font-weight: 800; text-transform: uppercase; margin: 0; }
-  .closing p span { color: var(--gold-bright); }
-
-  footer {
-    border-top: 1px solid var(--border); margin-top: 40px; padding: 24px 0 48px;
-    color: var(--text-dim); font-size: .9rem; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: center;
-  }
-  footer a { color: var(--text-dim); }
-</style>
+<link rel="stylesheet" href="/css/wellness.css">
 </head>
 <body>
 <div class="wrap">
-  <header class="hero">
-    <img class="icon" src="/img/icon.png" alt="MFBP app icon">
-    <div><span class="eyebrow">Move Fast · Be Patient</span></div>
-    <h1>Wellbeing <span>for human beings.</span></h1>
-    <p class="lede">You're a whole person, not a set of numbers. MFBP looks after how you train, fuel and feel in one calm routine you can keep showing up for, where walk days, rest days and quiet days all count. Built around your goals and the targets you set.</p>
-    <a class="cta" href="https://apps.apple.com/app/id6806676902">Get MFBP on the App Store</a>
-    <div class="fine">For iPhone, iPhone Duo and Apple Watch. Free to use, with an optional Pro subscription.</div>
-  </header>
-
-  <div class="shots" aria-label="App screenshots">
-    <img src="/img/wellbeing.jpg" alt="Today with Train, Fuel, Mind and Steps rings and the tabs along the bottom, and the same rings on Apple Watch" loading="lazy">
-    <img src="/img/my-week.jpg" alt="My Week on Today: the next workout in your rotation and the days done this week" loading="lazy">
-    <img src="/img/next-weight.jpg" alt="A workout offering a little more weight, with the plates for each side of the bar" loading="lazy">
-    <img src="/img/meal-plan.jpg" alt="A week's meal plan with the shopping list it makes" loading="lazy">
-    <img src="/img/came-back.jpg" alt="Your 2026: You came back, with a chart of the weeks you showed up" loading="lazy">
-    <img src="/img/log-food.jpg" alt="Fuel: calories left with protein, carbs and fat, then Describe, Scan, Quick Add and My Foods, then today's meals" loading="lazy">
-    <img src="/img/grove.jpg" alt="A grove: this week's training days for each friend, with cheers" loading="lazy">
-    <img src="/img/mind.jpg" alt="Mind with today's thought and a check-in with mood and tags" loading="lazy">
-    <img src="/img/steps.jpg" alt="Steps: this week's step days and the last 12 weeks against the goal" loading="lazy">
-    <img src="/img/demos.jpg" alt="Animated 3D demonstration of a deadlift" loading="lazy">
-  </div>
-
-  <section>
-    <h2>Your year, woven</h2>
-    <p class="sub">Every week you look after yourself joins your year.</p>
-    <div class="grid">
-      <div class="card">
-        <h3>It all adds up</h3>
-        <p>Training, rest, food, a check-in, a night's sleep: each adds to your week, next to your usual one. Rest counts as much as training. Free.</p>
-      </div>
-      <div class="card">
-        <h3>Ask about your days (Pro)</h3>
-        <p>Am I ready for legs? What helps my mood? Ask in your own words, and get answers from your own numbers, worked out on your iPhone.</p>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <h2>How you're doing</h2>
-    <p class="sub">A morning read on your own normal, and a week you can keep from day one.</p>
-    <div class="grid">
-      <div class="card">
-        <h3>Push, steady or recover</h3>
-        <p>Each morning, Today compares your sleep, heart rate variability, resting heart rate, check-in and recent training with your own last 30 days, and says how the day looks, with a small score. Tap Why to see each one next to your usual. Free.</p>
-      </div>
-      <div class="card">
-        <h3>No watch? Two taps</h3>
-        <p>Say how you feel and how your body feels, and it works from your first day. On a recovery day, take a rest day or train lighter: one set fewer at the same weights, and it still counts.</p>
-      </div>
-      <div class="card">
-        <h3>Your first week</h3>
-        <p>Four quick questions, and MFBP builds two starter workouts in My Week, sized to your time and equipment, with food and mind targets if you want them. Today walks you through the first few steps.</p>
-      </div>
-      <div class="card">
-        <h3>Light or navy, any text size</h3>
-        <p>Choose light, navy, or follow your iPhone. Text follows your iPhone's text size, and Today, Food Log and workouts go up to the largest accessibility sizes.</p>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <h2>Show up as you are</h2>
-    <p class="sub">Health isn't one hard workout. It's moving, resting, eating well and feeling OK, in whatever shape the day allows.</p>
-    <div class="grid">
-      <div class="card">
-        <h3>Training days</h3>
-        <p>Set how many days a week you want to train, and fill the ring as you go. Strength curves and personal records show the work adding up.</p>
-      </div>
-      <div class="card">
-        <h3>Recovery days</h3>
-        <p>A walk, some yoga or a planned rest day keeps your streak going, because rest is part of training.</p>
-      </div>
-      <div class="card">
-        <h3>Every day</h3>
-        <p>Habits count by the week, so a missed day never breaks your week. A day off over Thanksgiving or the holidays holds your streak. A year view shows every day you showed up.</p>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <h2>Train, Fuel and Mind</h2>
-    <p class="sub">Progress in one supports the others. MFBP keeps them in one place, on your terms.</p>
-    <div class="grid pillars">
-      <div class="card">
-        <h3>Train</h3>
-        <p>Build any routine your way, or start from a library of hundreds of exercises.</p>
-        <ul>
-          <li>My Week: the workouts you rotate through, waiting for you</li>
-          <li>When to add weight, warm-up sets and the plates for each side</li>
-          <li>Animated 3D demos for over 500 exercises</li>
-          <li>Kilograms or pounds, with the plates to match</li>
-          <li>Runs, walks and rides with GPS and pace</li>
-          <li>Recovery days that count, because rest is part of training</li>
-          <li>A steps goal by the week, where walking days keep your streak</li>
-        </ul>
-      </div>
-      <div class="card fuel">
-        <h3>Fuel</h3>
-        <p>Log food in seconds, and see it next to how you train.</p>
-        <ul>
-          <li>13,000+ foods to search, European favorites too, saved to Apple Health</li>
-          <li>Calories by macro, for the day and each meal</li>
-          <li>Goals from your body weight, and workouts can add to them</li>
-          <li>Plan the week's meals, then shop from one list (list Pro)</li>
-          <li>Judged by the week, not just the day (Pro)</li>
-          <li>No fad diets, no foods off limits</li>
-        </ul>
-      </div>
-      <div class="card mind">
-        <h3>Mind</h3>
-        <p>How you feel, how you sleep and the habits you choose, at your own pace.</p>
-        <ul>
-          <li>One-tap check-ins, with words for the feeling if you like</li>
-          <li>Breathe and check in from Apple Watch</li>
-          <li>A daily thought, or one of your own, and a weekly practice</li>
-          <li>Sleep, breathing and mindful minutes</li>
-          <li>Habits with targets you set</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <h2>Plan your week</h2>
-    <p class="sub">A training plan that waits for you, and help knowing when to go up.</p>
-    <div class="grid">
-      <div class="card">
-        <h3>My Week</h3>
-        <p>Pick the workouts you rotate through, in order, and how many days a week. Up Next always shows the next one and waits for you, so a missed day moves nothing. Skip ahead or rest from the card. Free.</p>
-      </div>
-      <div class="card">
-        <h3>Know when to go up (Pro)</h3>
-        <p>When every set matched two workouts in a row, MFBP offers a little more weight before your first set, all sets at once or one at a time. Stuck? It can offer a reset to build back from. Nothing changes unless you say yes.</p>
-      </div>
-      <div class="card">
-        <h3>Start with Siri</h3>
-        <p>Say &ldquo;Start today's workout in MFBP&rdquo; or put it on the Action button. Warm-up sets and the plates for each side of the bar are a tap away too.</p>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <h2>Walking days count</h2>
-    <p class="sub">Not every good day is a workout. A steps goal counted by the week, from Apple Health.</p>
-    <div class="grid">
-      <div class="card">
-        <h3>A step day, your way</h3>
-        <p>Pick what a step day is, 7,000 to start, and how many you aim for a week, or choose every day. MFBP can suggest one from your recent walking.</p>
-      </div>
-      <div class="card">
-        <h3>Walks keep your streak</h3>
-        <p>A step day with no workout counts as recovery, so your streak keeps going. A slow day never breaks the week.</p>
-      </div>
-      <div class="card">
-        <h3>On your wrist</h3>
-        <p>A Steps ring on Today and on Apple Watch, with a Steps page and a ring for your watch face (Pro). Free to turn on.</p>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <h2>Log food in seconds</h2>
-    <p class="sub">Know what you're eating without turning every meal into homework.</p>
-    <div class="grid">
-      <div class="card">
-        <h3>Search and done</h3>
-        <p>Search more than 12,000 foods, pick a portion or type any amount, and the calories, protein, carbs and fat fill in. Or press and hold the Fuel ring on Today. Logging is free.</p>
-      </div>
-      <div class="card">
-        <h3>Say it or scan it (Pro)</h3>
-        <p>Type or say &ldquo;two eggs, toast and a coffee&rdquo; and MFBP finds each food for you to check, on your iPhone. Or scan a package's barcode, or search packaged foods by name.</p>
-      </div>
-      <div class="card">
-        <h3>Plan, save and shop</h3>
-        <p>Plan meals for any day, repeat them, and plan tonight's leftovers for tomorrow's lunch. Save whole meals to log in one tap. With Pro, a shopping list from your plan, added up by store section.</p>
-      </div>
-    </div>
-    <p class="note">Everything you log is saved to Apple Health, so your other apps see it too, and nothing is kept anywhere else. Already use another food app? Fuel reads that too.</p>
-  </section>
-
-  <section>
-    <h2>Grow a grove</h2>
-    <p class="sub">Wellbeing is easier together. A grove is a few friends who show up for each other.</p>
-    <div class="grid">
-      <div class="card">
-        <h3>A few friends</h3>
-        <p>Start a grove and send the link to up to 8 people. Be in as many groves as you like.</p>
-      </div>
-      <div class="card">
-        <h3>Cheer, don't compare</h3>
-        <p>See the days each of you trained this week and tap to cheer. No weights, no leaderboards, no numbers to compare.</p>
-      </div>
-      <div class="card">
-        <h3>It grows with you</h3>
-        <p>Each week most of the grove shows up, it grows a ring. Something you build together over months and years. You'll get a quiet note when it does.</p>
-      </div>
-      <div class="card">
-        <h3>Count what you did elsewhere</h3>
-        <p>A walk with your Apple Watch or a run in another app can count, if you say so. Or count a day yourself, with no app at all.</p>
-      </div>
-    </div>
-    <p class="note">Groves go through iCloud and only hold the days you did MFBP workouts and their names, plus days you choose to count, as just the day and whether it was training or recovery. Never weights, food, mood or other Health data. Press and hold a name to report or hide someone. Free.</p>
-  </section>
-
-  <section class="mind-section">
-    <h2>Meet Mind</h2>
-    <p class="sub">A calmer way to look after the part of health a workout log misses. Something new every day, and the everyday parts are free.</p>
-    <div class="grid">
-      <div class="card">
-        <h3>Check in</h3>
-        <p>Tap how you're feeling and, if you like, what shaped your day. After a workout, one more tap shows how often training leaves you feeling good.</p>
-      </div>
-      <div class="card">
-        <h3>A thought and a practice</h3>
-        <p>A short thought each day, around a theme each week, or one of your own: write your own lines, share them as a card or a link, or send them for everyone's library. A new practice each Monday, from three good things to a body scan. Try one for 7 days, see how your check-ins compare, and keep what helps.</p>
-      </div>
-      <div class="card">
-        <h3>What lifts you (Pro)</h3>
-        <p>Once you have 30 check-ins, see what your good days have in common, from training and sleep to habits and tags. Plus a recap of each month, and 14-day series with one small step a day.</p>
-      </div>
-      <div class="card">
-        <h3>Habits you set</h3>
-        <p>Alcohol-free days, a screens-off wind-down, sleep and mindful minutes, each against a target you choose. Habits count by the week, so a missed day never breaks your week.</p>
-      </div>
-      <div class="card">
-        <h3>Rest is part of the plan</h3>
-        <p>Last night's sleep from Apple Health, or log it yourself if you don't wear a tracker. After a run of training days, Today suggests a rest day, and a rest day you plan keeps your streak going.</p>
-      </div>
-      <div class="card">
-        <h3>Breathe and learn</h3>
-        <p>Guided box breathing, the physiological sigh and 4-7-8, saved to Apple Health as mindful minutes. Short guides on stress, sleep, light and screens, rest and alcohol, each with its sources.</p>
-      </div>
-    </div>
-    <p class="note">Nothing you log or write in Mind is ever stored in iCloud. MFBP offers general wellness guidance and isn't a substitute for professional medical or mental health care. Support &amp; Resources is always one tap away in the app.</p>
-  </section>
-
-  <section>
-    <h2>One view of your day</h2>
-    <p class="sub">Your rings and your streak, with one suggestion for what's next.</p>
-    <div class="grid">
-      <div class="card">
-        <h3>Today at a glance</h3>
-        <p>Train, Fuel, Mind and Steps rings beside your streak, and an Up Next pick that weighs your week. Turn rings and cards on or off and put them in the order you like.</p>
-      </div>
-      <div class="card">
-        <h3>On your Home Screen</h3>
-        <p>Widgets for Today's rings, or Train, Mind, Steps, your streak, today's thought or calories by macro on their own. Free.</p>
-      </div>
-      <div class="card">
-        <h3>On your wrist</h3>
-        <p>Track workouts on Apple Watch with live heart rate and calories, and see your rings between workouts and right on your watch face (Pro).</p>
-      </div>
-      <div class="card">
-        <h3>Look back on your year</h3>
-        <p>Each year-end, see the days you showed up, everything else that counted, and the weeks you came back. Share it if you like. Free.</p>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <h2>What MFBP isn't</h2>
-    <div class="nots">
-      <span><b>No</b> fad diets</span>
-      <span><b>No</b> crash workouts</span>
-      <span><b>No</b> guilt over a missed day</span>
-      <span><b>No</b> accounts</span>
-      <span><b>No</b> ads or tracking</span>
-      <span><b>No</b> one else's idea of how you should live</span>
-    </div>
-  </section>
-
-  <div class="closing">
-    <p>Move fast. <span>Be patient.</span></p>
-    <a class="cta" href="https://apps.apple.com/app/id6806676902">Get MFBP on the App Store</a>
-  </div>
-
-  <footer>
-    <span>MFBP — Move Fast, Be Patient</span>
-    <a href="/">MFBP home</a>
-    <a href="/wellness/support/">Support</a>
-    <a href="/wellness/privacy/">Privacy Policy</a>
-  </footer>
+<nav class="top" aria-label="MFBP"><a class="home" href="/wellness/"><img src="/img/icon.png" alt="">MFBP</a><a href="/wellness/train/">Train</a><a href="/wellness/fuel/">Fuel</a><a href="/wellness/mind/">Mind</a></nav>
+<header class="hero">
+<div><h1>Wellbeing for <span>human beings.</span></h1><p class="lede">Training, food and how you feel, in one calm routine you can keep showing up for.</p><a class="cta" href="https://apps.apple.com/app/id6806676902">Get MFBP on the App Store</a><p class="fine">iPhone and Apple Watch. Free to use, with an optional Pro subscription.</p></div>
+<img class="shot full" src="/img/app/today.jpg" width="620" height="1347" alt="Today in MFBP: a day to push, with a 47 day streak and rings for Train, Fuel, Mind and Steps">
+</header>
+<section class="why" aria-label="Why MFBP">
+<div><h3>It waits for you</h3><p>Miss a day and nothing moves. Your next workout is still next.</p></div>
+<div><h3>Rest counts</h3><p>Walks, rest days and a night’s sleep add to your week, just like training.</p></div>
+<div><h3>It stays yours</h3><p>No account and no ads. Ask and your daily score are worked out on your iPhone.</p></div>
+</section>
+<section class="row" id="train">
+<img class="shot" src="/img/app/train.jpg" width="620" height="1347" alt="My Week: Push Day is next in the rotation" loading="lazy">
+<div><h2>Train</h2><p class="say">Know what’s next, every time.</p><p>Pick the workouts you rotate through and how many days a week you want.</p><ul><li>500+ exercises with animated 3D demos</li><li>Rest timers, supersets and warm-ups</li><li>Live heart rate on Apple Watch (Pro)</li></ul><a class="more" href="/wellness/train/">More about Train</a></div>
+</section>
+<section class="row flip" id="fuel">
+<img class="shot" src="/img/app/fuel.jpg" width="620" height="1347" alt="Fuel: calories left today, with protein, carbs and fat" loading="lazy">
+<div><h2>Fuel</h2><p class="say">Log food in seconds.</p><p>See what’s left today, and judge yourself by the week instead of one dinner.</p><ul><li>13,000+ foods, saved to Apple Health</li><li>Meal plans for the week</li><li>Describe a meal or scan a barcode (Pro)</li></ul><a class="more" href="/wellness/fuel/">More about Fuel</a></div>
+</section>
+<section class="row" id="mind">
+<img class="shot" src="/img/app/mind.jpg" width="620" height="1347" alt="Mind: today’s thought and a check-in marked Good" loading="lazy">
+<div><h2>Mind</h2><p class="say">How you feel counts too.</p><p>One tap to check in, and a small thing to try when the day is heavy.</p><ul><li>Check-ins, habits, sleep and breathing</li><li>A new thought every day</li><li>See what your good days share (Pro)</li></ul><a class="more" href="/wellness/mind/">More about Mind</a></div>
+</section>
+<section class="block">
+<h2>It all comes together</h2><p class="sub">Every week you look after yourself becomes part of something you can look back on.</p>
+<div class="pair">
+<div><img class="shot short" src="/img/app/woven.jpg" width="620" height="1347" alt="Your year, woven: a column for each week in Train, Fuel and Mind colors" loading="lazy"><h3>Your year, woven</h3><p>A column for every week, in the colors of what you did. Tap one to see what went into it. Free.</p></div>
+<div><img class="shot short" src="/img/app/ask.jpg" width="620" height="1347" alt="Ask answering What helps my mood most, with the numbers behind it" loading="lazy"><h3>Ask about your days</h3><p>Am I ready for legs? What helps my mood? Answers from your own numbers, worked out on your iPhone. Pro.</p></div>
+</div>
+</section>
+<section class="block">
+<h2>Better with other people</h2><p class="sub">Share the days you show up, and choose what else anyone sees.</p>
+<div class="pair">
+<div><img class="shot short" src="/img/app/grove.jpg" width="620" height="1347" alt="A grove showing who trained this week" loading="lazy"><h3>Grow a grove</h3><p>Up to 8 friends see each other’s training days and cheer. No weights to compare. Free.</p><a class="more" href="/wellness/train/#grove">More about groves</a></div>
+<div><img class="shot short" src="/img/app/coach.jpg" width="620" height="1347" alt="A coach’s list of clients, with who needs a word first" loading="lazy"><h3>Coach, or be coached</h3><p>See the workouts of the people you train as they happen. Free for up to 3 clients.</p><a class="more" href="/coach/">How coaching works</a></div>
+</div>
+</section>
+<section class="block" id="pro">
+<h2>Most of it is free</h2><p class="sub">Pro is there when you want to look deeper.</p>
+<div class="plans">
+<div><h3>Free</h3><p>$0, for as long as you like</p><ul><li>Workouts, My Week and 3D demos</li><li>Food logging and meal plans</li><li>Check-ins, habits, sleep and breathing</li><li>How you’re doing, and Your year, woven</li><li>Groves, widgets and 3 coaching clients</li></ul></div>
+<div><h3>Pro</h3><p>$4.99 a month or $39.99 a year in the US. Try it free for 7 days.</p><ul><li>Ask about your days</li><li>Describe a meal, barcodes and shopping lists</li><li>Workouts and rings on Apple Watch</li><li>When to add weight, and progress trends</li><li>What lifts you, and monthly recaps</li><li>iCloud sync, and more than 3 clients</li></ul></div>
+</div>
+</section>
+<section class="block">
+<h2>Good to know</h2>
+<div class="ask">
+<details><summary>How do I start?</summary><p>Answer four quick questions and MFBP builds two starter workouts, sized to your time and equipment, with food and mind targets if you want them. Today then walks you through the first few steps.</p></details>
+<details><summary>Do I need an Apple Watch?</summary><p>No. Say how you feel and how your body feels, and How you’re doing works from your first day. You can log sleep yourself too.</p><p>With a watch, you can breathe and check in from your wrist for free. Pro adds workouts with live heart rate and calories, and your rings on your watch face.</p></details>
+<details><summary>Who sees my data?</summary><p>You do. There’s no account, no ads and no tracking. Nothing you log or write in Mind is ever stored in iCloud, and friends and coaches see only what you choose to share. The <a href="/wellness/privacy/">privacy policy</a> has the details.</p></details>
+<details><summary>What is MFBP not?</summary><p>No fad diets, no crash workouts, no guilt over a missed day, and no one else’s idea of how you should live.</p></details>
+<details><summary>Can I make it look and work my way?</summary><p>Choose light, navy, or follow your iPhone. Turn rings and cards on Today on or off and put them in your order. Text follows your iPhone’s text size, and Today, Food Log and workouts go up to the largest accessibility sizes.</p><p>There are free widgets for Today’s rings, Train, Mind, Steps, your streak, today’s thought and calories by macro.</p></details>
+</div>
+</section>
+<section class="closing">
+<h2>Move fast. <span>Be patient.</span></h2><p>Start today. It’ll still be here tomorrow.</p><a class="cta" href="https://apps.apple.com/app/id6806676902">Get MFBP on the App Store</a>
+</section>
+<footer>
+  <p>MFBP offers general wellness guidance and isn’t a substitute for professional medical or mental health care.</p>
+  <nav aria-label="More"><a href="/">MFBP home</a><a href="/coach/">Coaching</a><a href="/wellness/support/">Support</a><a href="/wellness/privacy/">Privacy Policy</a></nav>
+</footer>
 </div>
 </body>
 </html>
